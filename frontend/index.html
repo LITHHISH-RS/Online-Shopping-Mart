@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickleMart | Home of Premium Artisanal Pickles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="/">Pickle<span class="highlight">Mart</span></a></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+
+            <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+            <li id="my-orders-link" style="display:none;"><a href="#" onclick="openOrdersModal()">My Orders</a></li>
+            <li><a href="about.html">About</a></li>
+
+        </ul>
+        <div class="auth-buttons" id="auth-container">
+            <button class="btn btn-outline" onclick="openModal('login-modal')">Login</button>
+            <button class="btn btn-primary" onclick="openModal('register-modal')">Sign Up</button>
+        </div>
+    </nav>
+
+    <header class="hero main-hero">
+        <div class="hero-content">
+            <span class="badge">🥒 Fresh Batch Available</span>
+            <h1>Artisanal Pickles<br>Crafted with Passion.</h1>
+            <p>From sun-ripened tomatoes to fiery garlic cloves — aged in traditional clay jars for that authentic home-style flavor.</p>
+            <div class="hero-cta">
+                <a href="/shop" class="btn btn-primary btn-large">Explore Full Catalog</a>
+                <a href="#featured" class="btn btn-outline btn-large">View Best Sellers</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured: Vegetable Pickles -->
+    <section id="featured" class="featured-varieties">
+        <div class="section-header">
+            <h2>🥬 Vegetable Pickles</h2>
+            <p>Traditional recipes made with farm-fresh vegetables.</p>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="card-image bg-onion"></div>
+                <h3>Spicy Onion Pickle</h3>
+                <p>Caramelized onions in a fiery chili oil blend.</p>
+                <div class="card-footer"><span class="price">$110.00</span>
+                <button class="btn btn-secondary" onclick="addToCart('Spicy Onion Pickle', 110)">Add to Cart</button></div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-image bg-potato"></div>
+                <h3>Masala Potato Pickle</h3>
+                <p>Baby potatoes slow-cooked with turmeric and mustard.</p>
+                <div class="card-footer"><span class="price">$120.00</span>
+                <button class="btn btn-secondary" onclick="addToCart('Masala Potato Pickle', 120)">Add to Cart</button></div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-image bg-mushroom"></div>
+                <h3>Garlic Mushroom Pickle</h3>
+                <p>Handpicked mushrooms in roasted garlic infusion.</p>
+                <div class="card-footer"><span class="price">$150.00</span>
+                <button class="btn btn-secondary" onclick="addToCart('Garlic Mushroom Pickle', 150)">Add to Cart</button></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Featured: Fruit Pickles -->
+    <section class="featured-varieties alt-bg">
+        <div class="section-header">
+            <h2>🍎 Fruit Pickles</h2>
+            <p>Sweet, tangy, and bursting with natural fruit flavors.</p>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="card-image bg-apple"></div>
+                <h3>Spicy Apple Pickle</h3>
+                <p>Crisp apple slices with cinnamon and chili powder.</p>
+                <div class="card-footer"><span class="price">$140.00</span>
+                <button class="btn btn-secondary" onclick="addToCart('Spicy Apple Pickle', 140)">Add to Cart</button></div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-image bg-orange"></div>
+                <h3>Citrus Orange Pickle</h3>
+                <p>Zesty orange peels in a tangy spice marinade.</p>
+                <div class="card-footer"><span class="price">$130.00</span>
+                <button class="btn btn-secondary" onclick="addToCart('Citrus Orange Pickle', 130)">Add to Cart</button></div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-image bg-lemon"></div>
+                <h3>Classic Lemon Pickle</h3>
+                <p>Sun-dried lemons with rock salt and turmeric.</p>
+                <div class="card-footer"><span class="price">$99.00</span>
+                <button class="btn btn-secondary" onclick="addToCart('Classic Lemon Pickle', 99)">Add to Cart</button></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Featured: Non-Veg Pickles -->
+    <section class="featured-varieties">
+        <div class="section-header">
+            <h2>🍗 Non-Veg Pickles</h2>
+            <p>Premium meat and seafood pickles for bold taste lovers.</p>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="card-image bg-chicken"></div>
+                <h3>Special Chicken Pickle</h3>
+                <p>Tender chicken chunks in a rich, spicy masala gravy.</p>
+                <div class="card-footer"><span class="price">$178.00</span>
+                <button class="btn btn-secondary" onclick="addToCart('Special Chicken Pickle', 178)">Add to Cart</button></div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-image bg-prawn"></div>
+                <h3>King Prawn Pickle</h3>
+                <p>Jumbo prawns marinated in coastal spice blend.</p>
+                <div class="card-footer"><span class="price">$282.00</span>
+                <button class="btn btn-secondary" onclick="addToCart('King Prawn Pickle', 282)">Add to Cart</button></div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-image bg-fish"></div>
+                <h3>Dry Fish Pickle</h3>
+                <p>Traditional dried fish in aromatic vinegar and spices.</p>
+                <div class="card-footer"><span class="price">$107.00</span>
+                <button class="btn btn-secondary" onclick="addToCart('Dry Fish Pickle', 107)">Add to Cart</button></div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Want to see more?</h2>
+        <p>We have 12+ varieties across Veg, Fruit, and Non-Veg categories.</p>
+        <a href="/shop" class="btn btn-primary btn-large">Browse Full Catalog →</a>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('login-modal')">&times;</span>
+            <h2>Welcome Back</h2>
+            <form id="login-form">
+                <div class="input-group"><label>Email</label><input type="email" id="login-email" required></div>
+                <div class="input-group"><label>Password</label><input type="password" id="login-password" required></div>
+                <button type="submit" class="btn btn-primary btn-full">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('register-modal')">&times;</span>
+            <h2>Join PickleMart</h2>
+            <form id="register-form">
+                <div class="input-group"><label>Username</label><input type="text" id="reg-username" required></div>
+                <div class="input-group"><label>Email</label><input type="email" id="reg-email" required></div>
+                <div class="input-group"><label>Password</label><input type="password" id="reg-password" required></div>
+                <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- My Orders Modal -->
+    <div id="orders-modal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close-btn" onclick="closeModal('orders-modal')">&times;</span>
+            <h2>My Order History</h2>
+            <div id="orders-list" class="orders-container">
+                <p class="loading-msg">Loading your orders...</p>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="app.js"></script>
+</body>
+</html>

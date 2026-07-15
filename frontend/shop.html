@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | PickleMart Full Catalog</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="/">Pickle<span class="highlight">Mart</span></a></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+            <li id="my-orders-link" style="display:none;"><a href="#" onclick="openOrdersModal()">My Orders</a></li>
+        </ul>
+        <div class="auth-buttons" id="auth-container"></div>
+
+    </nav>
+
+    <main class="container">
+        <h1>Full Pickle Catalog</h1>
+        <p class="discount-banner">🔥 Add 10+ items to your cart and get <strong>15% OFF</strong> your entire order!</p>
+
+        <div class="categories">
+            <button class="filter-btn active" onclick="filterCategory('all', event)">All (24)</button>
+            <button class="filter-btn" onclick="filterCategory('veg', event)">🥬 Vegetable</button>
+            <button class="filter-btn" onclick="filterCategory('fruit', event)">🍎 Fruit</button>
+            <button class="filter-btn" onclick="filterCategory('nonveg', event)">🍗 Non-Veg</button>
+        </div>
+
+        <div class="product-grid" id="shop-grid">
+
+            <!-- ========== VEGETABLE PICKLES (8) ========== -->
+            <div class="product-card" data-category="veg">
+                <div class="card-image bg-onion"></div>
+                <h3>Spicy Onion Pickle</h3>
+                <span class="price">$110.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Spicy Onion Pickle', 110)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="card-image bg-potato"></div>
+                <h3>Masala Potato Pickle</h3>
+                <span class="price">$120.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Masala Potato Pickle', 120)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="card-image bg-mushroom"></div>
+                <h3>Garlic Mushroom Pickle</h3>
+                <span class="price">$150.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Garlic Mushroom Pickle', 150)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="card-image bg-beetroot"></div>
+                <h3>Beetroot Pickle</h3>
+                <span class="price">$110.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Beetroot Pickle', 110)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="card-image bg-tomato"></div>
+                <h3>Spicy Tomato Pickle</h3>
+                <span class="price">$130.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Spicy Tomato Pickle', 130)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="card-image bg-garlic"></div>
+                <h3>Ancient Garlic Gold</h3>
+                <span class="price">$140.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Ancient Garlic Gold', 140)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="card-image bg-carrot"></div>
+                <h3>Crunchy Carrot Pickle</h3>
+                <span class="price">$100.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Crunchy Carrot Pickle', 100)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="card-image bg-greenchili"></div>
+                <h3>Green Chili Pickle</h3>
+                <span class="price">$90.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Green Chili Pickle', 90)">Add to Cart</button>
+            </div>
+
+
+            <!-- ========== FRUIT PICKLES (8) ========== -->
+            <div class="product-card" data-category="fruit">
+                <div class="card-image bg-apple"></div>
+                <h3>Spicy Apple Pickle</h3>
+                <span class="price">$140.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Spicy Apple Pickle', 140)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="fruit">
+                <div class="card-image bg-orange"></div>
+                <h3>Citrus Orange Pickle</h3>
+                <span class="price">$130.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Citrus Orange Pickle', 130)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="fruit">
+                <div class="card-image bg-lemon"></div>
+                <h3>Classic Lemon Pickle</h3>
+                <span class="price">$99.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Classic Lemon Pickle', 99)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="fruit">
+                <div class="card-image bg-pineapple"></div>
+                <h3>Tangy Pineapple Pickle</h3>
+                <span class="price">$167.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Tangy Pineapple Pickle', 167)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="fruit">
+                <div class="card-image bg-mango"></div>
+                <h3>Raw Mango Pickle</h3>
+                <span class="price">$121.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Raw Mango Pickle', 121)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="fruit">
+                <div class="card-image bg-gooseberry"></div>
+                <h3>Amla Gooseberry Pickle</h3>
+                <span class="price">$118.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Amla Gooseberry Pickle', 118)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="fruit">
+                <div class="card-image bg-tamarind"></div>
+                <h3>Sweet Tamarind Pickle</h3>
+                <span class="price">$109.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Sweet Tamarind Pickle', 109)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="fruit">
+                <div class="card-image bg-jackfruit"></div>
+                <h3>Jackfruit Pickle</h3>
+                <span class="price">$158.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Jackfruit Pickle', 158)">Add to Cart</button>
+            </div>
+
+
+            <!-- ========== NON-VEG PICKLES (8) ========== -->
+            <div class="product-card" data-category="nonveg">
+                <div class="card-image bg-chicken"></div>
+                <h3>Special Chicken Pickle</h3>
+                <span class="price">$178.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Chicken Pickle', 178)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="nonveg">
+                <div class="card-image bg-prawn"></div>
+                <h3>King Prawn Pickle</h3>
+                <span class="price">$282.00</span>
+                <button class="btn btn-primary" onclick="addToCart('King Prawn Pickle', 282)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="nonveg">
+                <div class="card-image bg-fish"></div>
+                <h3>Dry Fish Pickle</h3>
+                <span class="price">$107.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Dry Fish Pickle', 107)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="nonveg">
+                <div class="card-image bg-crab"></div>
+                <h3>Spicy Crab Pickle</h3>
+                <span class="price">$285.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Spicy Crab Pickle', 285)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="nonveg">
+                <div class="card-image bg-mutton"></div>
+                <h3>Mutton Pickle</h3>
+                <span class="price">$214.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Mutton Pickle', 214)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="nonveg">
+                <div class="card-image bg-egg"></div>
+                <h3>Masala Egg Pickle</h3>
+                <span class="price">$149.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Masala Egg Pickle', 149)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="nonveg">
+                <div class="card-image bg-quail"></div>
+                <h3>Quail Egg Pickle</h3>
+                <span class="price">$190.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Quail Egg Pickle', 190)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="nonveg">
+                <div class="card-image bg-squid"></div>
+                <h3>Squid Pickle</h3>
+                <span class="price">$210.00</span>
+                <button class="btn btn-primary" onclick="addToCart('Squid Pickle', 210)">Add to Cart</button>
+            </div>
+
+
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        function filterCategory(cat, event) {
+            const cards = document.querySelectorAll('.product-card');
+            const btns = document.querySelectorAll('.filter-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            cards.forEach(card => {
+                card.style.display = (cat === 'all' || card.dataset.category === cat) ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+
+</html>

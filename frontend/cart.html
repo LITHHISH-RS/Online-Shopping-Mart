@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | PickleMart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="/">Pickle<span class="highlight">Mart</span></a></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+            <li id="my-orders-link" style="display:none;"><a href="#" onclick="openOrdersModal()">My Orders</a></li>
+        </ul>
+        <div class="auth-buttons" id="auth-container"></div>
+
+    </nav>
+
+    <main class="container cart-container">
+        <div>
+            <h1>Your Shopping Cart</h1>
+            <div id="cart-items" class="cart-items">
+                <p class="empty-msg">Your cart is currently empty.</p>
+            </div>
+        </div>
+        <div class="cart-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span style="color:#10b981;">FREE</span>
+            </div>
+            <div class="summary-row discount-row" style="display:none;">
+                <span>🎉 15% Discount (10+ items)</span>
+                <span id="discount">-$0.00</span>
+            </div>
+            <hr style="border-color: var(--border); margin: 1rem 0;">
+            <div class="summary-row total">
+                <span>Total</span>
+                <span id="total">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary btn-full" style="margin-top:1.5rem;">Proceed to Checkout →</a>
+            <a href="shop.html" class="btn btn-outline btn-full" style="margin-top:0.8rem;">Continue Shopping</a>
+
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

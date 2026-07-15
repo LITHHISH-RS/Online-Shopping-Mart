@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | PickleMart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+</head>
+<body class="checkout-page">
+    <nav class="navbar">
+        <div class="logo"><a href="index.html">Pickle<span class="highlight">Mart</span></a></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+        </ul>
+        <div class="auth-buttons" id="auth-container"></div>
+    </nav>
+
+
+    <main class="container">
+        <!-- Step 1: Checkout Form -->
+        <div id="checkout-content">
+            <div class="checkout-grid">
+                <section class="billing-details">
+                    <h2>Shipping & Payment</h2>
+                    <form id="checkout-form">
+                        <div class="input-group"><label>Full Name</label><input type="text" id="ship-name" required placeholder="Enter your full name"></div>
+                        <div class="input-group"><label>Phone Number</label><input type="tel" id="ship-phone" required placeholder="Enter your phone number"></div>
+                        <div class="input-group"><label>Delivery Address</label><textarea id="ship-address" required placeholder="House No, Street, City, State, Zip Code" style="width:100%; padding:0.8rem; background:var(--bg-dark); border:1px solid var(--border); border-radius:8px; color:white; min-height:80px; resize:vertical;"></textarea></div>
+
+                        <div class="payment-methods">
+                            <h3>Select Payment Method</h3>
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="card" checked onclick="toggleCardInfo(true)">
+                                    <span>💳 Credit / Debit Card</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="upi" onclick="toggleCardInfo(false)">
+                                    <span>📱 UPI / GPay</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="cod" onclick="toggleCardInfo(false)">
+                                    <span>💰 Cash on Delivery</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="card-info">
+                            <div class="input-group"><label>Card Number</label><input type="text" placeholder="XXXX XXXX XXXX XXXX" maxlength="19"></div>
+                            <div class="input-row">
+                                <div class="input-group"><label>Expiry</label><input type="text" placeholder="MM/YY" maxlength="5"></div>
+                                <div class="input-group"><label>CVC</label><input type="password" placeholder="***" maxlength="3"></div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full btn-large">Proceed to Pay →</button>
+                    </form>
+                </section>
+
+                <section class="order-summary-box">
+                    <h2>Order Summary</h2>
+                    <div id="checkout-items"></div>
+                    <hr>
+                    <div class="summary-total">Total Amount: <span id="checkout-total">$0.00</span></div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Step 2: Success Screen -->
+        <div id="success-screen" class="success-container">
+            <div class="success-card">
+                <div class="success-icon-big">🎉</div>
+                <h1>Payment Successful!</h1>
+                <h2 class="thank-msg">Thank you for ordering!<br>Visit again soon!</h2>
+                <div class="order-details">
+                    <p><strong>Order for:</strong> <span id="final-name">—</span></p>
+                    <p><strong>Delivery to:</strong> <span id="final-address">—</span></p>
+                    <p><strong>Estimated Delivery:</strong> <span class="delivery-time">Within 2 Days</span></p>
+                </div>
+                <a href="index.html" class="btn btn-primary btn-large" style="margin-top:2rem;">← Back to Home</a>
+                <a href="shop.html" class="btn btn-outline btn-large" style="margin-top:1rem;">Shop More</a>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        function toggleCardInfo(show) {
+            document.getElementById('card-info').style.display = show ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
